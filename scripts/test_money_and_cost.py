@@ -12,7 +12,7 @@ import tempfile
 from test_mvp90_gates import (FOUNDER, NEW, OLD, drv, fs, fst, mvp, new_run, ok, state, w, worker_env)  # noqa: F401
 
 TODAY = dt.date.today()
-MONEY = """# Money step: Perfect Cuts
+MONEY = """# Money step: Example App
 Offer: a Mac app that cuts retakes out of talking-head footage
 Price: $149 one-time
 Pay path: pre-order

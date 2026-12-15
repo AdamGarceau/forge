@@ -142,7 +142,7 @@ Every core job must be `done` with quoted evidence (4+ words). `stuck` or `broke
 
 ### Gate 5. Stalls: `forge-state stalls`
 
-Read-only. Software and games runs in `~/WORKSPACE.md` projects untouched 14+ days (`--days`), each with a FINISH line (`forge-state run`) and a KILL line (`verdict "KILLED: …" --close`). Maax surfaces it; nothing is killed automatically.
+Read-only. Software and games runs in `~/WORKSPACE.md` projects untouched 14+ days (`--days`), each with a FINISH line (`forge-state run`) and a KILL line (`verdict "KILLED: …" --close`). the orchestrator surfaces it; nothing is killed automatically.
 
 ### Gate 9. Hand-off score
 
