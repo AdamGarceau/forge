@@ -2,6 +2,27 @@
 
 All notable changes to Forge. Format follows [Keep a Changelog](https://keepachangelog.com); versioning is [SemVer](https://semver.org). Run `/forge-update` to pull the latest.
 
+## [2.0.0] — 2026-12-31
+
+Forge is an agent now. It used to be a state machine: numbered stages, gates, and a state file that scripts had to approve. That was a lot of machinery between a person and an answer. You now talk to one agent that decides what your idea needs next.
+
+### Added
+- **The Forge agent** (`agents/forge.md`). It works inside a normal chat, as a helper that runs alone, or as a whole session with `claude --agent forge`. It keeps plain notes in `FORGE.md`.
+- **The 48-hour buyer test** (`references/buyer-test.md`, `scripts/buyer_test_score.py`). One offer, one price, three paying strangers. Based on Noah Kagan's Million Dollar Weekend test. The scorer counts orders from a local file. It never contacts anyone, takes money or approves a build.
+- **Muse and Facebook groups in research** (`references/real-language.md`). Ready-to-paste questions that ask Muse which groups your buyers use and what they say, in their own words, about the problem and the fixes they've tried. Includes rules for checking quotes and respecting private groups. The same research feeds the go-to-market step.
+- **Go to market** (`references/go-to-market.md`). A four-week launch plan, or a diagnosis for something that isn't selling, with a 28-day read of real sales.
+- **Build guide** (`references/build.md`). A short spec, a cold second read, small slices, and a real person at the end.
+
+### Changed
+- Competitors charging money count as evidence of demand. They no longer count against an idea on their own.
+- "Build for market" is now "test it with buyers". A simulated audience can't approve an idea by itself.
+
+### Moved
+- The state machine (`forge_state.py`, the driver, gate checks, the watchdog and their tests), the old `SKILL.md` and `FAMILY-RULES.md` are in `legacy/`. Projects started on 1.x can still finish there.
+
+### Upgrading
+- Run `/forge-update`, then `./install.sh` once so the agent gets linked. If you call `scripts/forge_state.py` directly, it's now `legacy/scripts/forge_state.py`.
+
 ## [1.12.0] — 2026-12-15
 
 From the 2026-12-15 review of Forge and Forge GTM: no recorded sale from any run in the 60 days before it, gtm runs only logged and nagged, no checks for selling a Mac app, and a driver that could spend about $250 on one run.

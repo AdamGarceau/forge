@@ -32,7 +32,9 @@ Forge installs as a **symlink** from `~/.claude/skills/forge` to a cloned git re
    - If the working tree is clean: `git pull --ff-only origin main`.
    - If it **can't fast-forward or the tree is dirty** (the user customized their copy): do NOT force. Show `git status`, explain their copy diverged from upstream, and offer the options — `git stash` then pull then `git stash pop`, or review the diff first. Never overwrite local changes silently. (A future release will do a three-way reapply-merge like GSD's `--reapply`.)
 
-6. **Confirm result.** Print the new version and note that a symlink install needs nothing further — Claude Code loads the updated skill next session. Remind them to restart the session to pick it up.
+6. **Link anything new.** If `~/.claude/agents/forge.md` is missing, say so and run `FORGE_SKIP_GSD=1 FORGE_SKIP_HOOK=1 ./install.sh` in `REPO` once the user agrees. Forge 2.0 added the agent, and a pull alone does not link it.
+
+7. **Confirm result.** Print the new version and note that a symlink install needs nothing further — Claude Code loads the updated skill next session. Remind them to restart the session to pick it up.
 
 ## Rules
 - Read-only until the user confirms the pull. Never `git reset --hard` or force-overwrite.
