@@ -13,6 +13,8 @@ Forge is an agent. Its instructions are in `agents/forge.md`, next to this file.
 
 **To start a whole session as Forge:** `claude --agent forge`
 
+**For a game,** start the `forge-games` agent (`agents/forge-games.md`; Codex users get `agents/forge-games.toml`).
+
 ## Reference files
 
 | Read | When |
@@ -22,6 +24,12 @@ Forge is an agent. Its instructions are in `agents/forge.md`, next to this file.
 | `references/build.md` | Writing the spec, building and testing |
 | `references/go-to-market.md` | Launching, or fixing something that isn't selling |
 | `references/synthetic-audience-evidence.md` | What simulated audiences can and can't tell you |
+| `references/choose-product.md` | Picking which finished product to sell |
+| `references/digital-product.md` | Checking a PDF, template, ebook or course before it's listed |
+| `references/build-experiments.md` | A small, capped, private build to learn from (never proof of demand) |
+| `references/app-design.md` | Designing and checking app screens |
+| `references/games.md`, `references/game-feel.md` | Games. Also the `forge-games` agent |
+| `references/video-gates.md` | The 50-thumbnail check and the viewer payoff check |
 
 ## Projects started on Forge 1.x
 

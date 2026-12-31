@@ -43,6 +43,16 @@ Forge can't sign in for you. It writes the questions, you paste them into Muse, 
 - People in private groups expect privacy. Keep names, photos and profile links out of your notes. Don't publish their words in ads or on a page. Use them to learn, then write your own line.
 - Before you connect an account to any assistant, read what it can see and how it uses it.
 
+## When you can't get in
+
+A background agent can't sign in to Muse or Facebook. Etsy and some forums refuse scrapers. A group may be private. Some of your sources won't be reachable. That's allowed. What isn't allowed is filling the gap.
+
+- **Write a prompt pack.** Put the Step 1, 3 and 4 questions above in `research/muse-prompts.md`, filled in for this problem, ready for the person to paste. Say which groups you'd ask about.
+- **Say the research is incomplete.** At the top of `research/real-language.md`, write `Status: INCOMPLETE`, which sources you couldn't reach, and why.
+- **Count only what you read.** A search snippet you didn't open is "snippet only". It isn't a quote. Don't invent quotes, don't rebuild them from memory, and don't use a simulated audience to stand in for real people. Simulated scores are never evidence of what buyers said.
+- **Cap the verdict.** While the status is INCOMPLETE, the strongest verdict you can give is **Test it with buyers**, with "no real buyer language yet" as its first risk. You can still say **Don't build it** on other evidence. You can't say it's proven.
+- **Say what would finish it.** Name the one thing (a signed-in session, ten minutes of the person's time with Muse, a look at their own customer messages) and which questions it answers.
+
 ## What to write down
 
 Save it as `research/real-language.md`:

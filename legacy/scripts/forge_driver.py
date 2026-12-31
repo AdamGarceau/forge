@@ -192,6 +192,12 @@ def stage_errors(root, st, k, body=None):
             return ["HUMAN: the 0A answers are the founder's, not a worker's: record them (forge-state human founder "
                     "--stage 0A --passes --how chat --said \"<his answers>\")"]
         return []
+    if fam == "software" and k in ("1", "3", "4", "5"):
+        import forge_trial          # bounded private build: see references/build-experiments.md
+        if forge_trial.active(root, st):
+            if k == "1":
+                return forge_trial.check(root, st, sys.modules[__name__])
+            return ["HOLD: private trial only. Full market review required before external testing or release."]
     if k == "1":
         errs = []
         for f in ("01-expert-panel.md", "02-cep-external-signal.md", "03-synth-survey-report.md",
@@ -708,6 +714,10 @@ def cmd_run(root, st, body, path, args, out=print):
         sys.exit("--until %r is not a stage of %s (%s)" % (until, f["cmd"], ", ".join(f["order"])))
     dry = getattr(args, "dry_run", False)
     out("forge-state run  %s  [%s · %s mode]" % (st.get("project"), f["cmd"], st.get("mode", "?")))
+    if fam == "software":
+        import forge_trial
+        if forge_trial.active(root, st):
+            return forge_trial.run(root, st, sys.modules[__name__], until, dry, out)
     _, st = reconcile(root, st, dry=dry, out=out)
     if dry:
         return plan(root, st, until, out)

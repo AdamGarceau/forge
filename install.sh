@@ -16,14 +16,28 @@ fi
 ln -sfn "$REPO_DIR" "$SKILL_DIR"
 echo "✅ Forge installed: $SKILL_DIR → $REPO_DIR"
 
-# Link the Forge agent, so it can run on its own or as a whole session (`claude --agent forge`).
-AGENT_FILE="$HOME/.claude/agents/forge.md"
+# Link the Forge agents, so they can run on their own or as a whole session (`claude --agent forge`).
 mkdir -p "$HOME/.claude/agents"
-if [[ -e "$AGENT_FILE" && ! -L "$AGENT_FILE" ]]; then
-  echo "⚠️  $AGENT_FILE exists and is not a symlink; skipping the agent (back it up to enable)."
-else
-  ln -sfn "$REPO_DIR/agents/forge.md" "$AGENT_FILE"
-  echo "✅ Forge agent installed: start a whole session with it using  claude --agent forge"
+for NAME in forge forge-games; do
+  AGENT_FILE="$HOME/.claude/agents/$NAME.md"
+  if [[ -e "$AGENT_FILE" && ! -L "$AGENT_FILE" ]]; then
+    echo "⚠️  $AGENT_FILE exists and is not a symlink; skipping the $NAME agent (back it up to enable)."
+  else
+    ln -sfn "$REPO_DIR/agents/$NAME.md" "$AGENT_FILE"
+    echo "✅ $NAME agent installed: start a whole session with it using  claude --agent $NAME"
+  fi
+done
+
+# The Forge Games agent also comes in a Codex version. Link it only if Codex is set up.
+if [[ -d "$HOME/.codex" ]]; then
+  CODEX_FILE="$HOME/.codex/agents/forge-games.toml"
+  mkdir -p "$HOME/.codex/agents"
+  if [[ -e "$CODEX_FILE" && ! -L "$CODEX_FILE" ]]; then
+    echo "⚠️  $CODEX_FILE exists and is not a symlink; skipping the Codex games agent (back it up to enable)."
+  else
+    ln -sfn "$REPO_DIR/agents/forge-games.toml" "$CODEX_FILE"
+    echo "✅ forge-games installed for Codex."
+  fi
 fi
 
 # Also link Reggie's /reggie summon skill (same repo, shares scripts/reggie.py).

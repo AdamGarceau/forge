@@ -6,7 +6,7 @@ Use it for something you plan to sell. Skip it for a tool you're making for your
 
 ## 1. Pick one job
 
-If there's no idea yet, list three problems that come up again and again, where the person has a skill that helps and can reach the people who have it. Compare them on how much it hurts, how easy buyers are to reach, what people already spend, and how much work each sale would take. Check whether a competitor already does it for free, including settings that are easy to miss. Drop the weak ones now.
+If there are finished products and you're choosing which to sell, use `choose-product.md` first. If there's no idea yet, list three problems that come up again and again, where the person has a skill that helps and can reach the people who have it. Compare them on how much it hurts, how easy buyers are to reach, what people already spend, and how much work each sale would take. Check whether a competitor already does it for free, including settings that are easy to miss. Drop the weak ones now.
 
 ## 2. Make one offer
 
@@ -25,6 +25,8 @@ Take away the buyer's biggest worry instead of piling on bonuses. No fake deadli
 ## 3. Find ten people who could buy
 
 Write `buyers.md` with up to ten real people or businesses that fit: why they fit, a dated link showing the need, and how you're allowed to reach them. People who recently asked for this beat people who follow you. If you can only find four, that tells you something. Keep their details private.
+
+If you can't get ten, that's a valid result. Write down how many you found, where you looked, and where you couldn't look (private groups, sites that block readers). A named community plus the owner's own list or customers can stand in for named people. Say so, and say how big each is. Never fill the list with made-up, simulated or guessed buyers. When the list is short because you couldn't look, record the evidence as incomplete and don't give a verdict stronger than "test it". A short list because you looked and found few is a finding, and it lowers the verdict.
 
 ## 4. Decide what the result means first
 
@@ -50,11 +52,11 @@ When someone has a doubt, ask one honest question to understand it. Don't argue,
 
 A buyer counts if they're a stranger, paid full price, and haven't been refunded. Friends doing you a favor, signups, likes, "I'd totally buy that", surveys and simulated people all count as zero. If the payment page was broken, the test didn't happen. Fix it and run it again.
 
-`scripts/buyer_test_score.py` does the counting from a small file:
+`buyer_test_score.py` (in the Forge folder's `scripts/`) does the counting from a small file:
 
 ```bash
-python3 scripts/buyer_test_score.py my-test.json --init   # make a blank file
-python3 scripts/buyer_test_score.py my-test.json          # score it
+python3 ~/.claude/skills/forge/scripts/buyer_test_score.py my-test.json --init   # make a blank file
+python3 ~/.claude/skills/forge/scripts/buyer_test_score.py my-test.json          # score it
 ```
 
 Each order looks like this. Amounts are in cents, and `source` points to the receipt:

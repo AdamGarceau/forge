@@ -7,3 +7,7 @@ Forge used to run as a state machine: numbered stages, gates, and a `FORGE-STATE
 - `references/`: the old gate formats
 
 To move a project over, open it with Forge and ask it to pick up from `FORGE-STATE.md`. It keeps your verdict and decisions.
+
+## Bounded private builds in the old driver
+
+`scripts/forge_trial.py` and `scripts/test_bounded.py` add the private build experiment to `forge_driver.py` (two small hooks, in `stage_errors` and `cmd_run`). The strict contract is `references/bounded-build-contract.md`. The short version for the 2.0 agent is `references/build-experiments.md`. The 50-thumbnail and viewer payoff checks live in the main `scripts/` folder, because they don't need a state file.

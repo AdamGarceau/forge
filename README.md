@@ -107,6 +107,15 @@ In plain words:
 
 You can jump in anywhere. Forge asks before it posts, contacts, spends, publishes or deletes anything.
 
+Forge also has guides for the cases that don't fit that path:
+
+- **Several finished things and one to sell.** A checklist for choosing, and a separate one for PDFs, templates and other files, covering every page, link targets, the affiliate program's rules for that medium, image rights, AI-image disclosure, screen-reader order and whether the listing matches the file.
+- **Research you can't finish.** If Muse, a private group or ten named buyers aren't reachable, Forge says the evidence is incomplete and caps its verdict. It never fills the gap with made-up scores.
+- **A small private build to learn from.** Strict time caps, no payments, no outsiders, never proof of demand.
+- **Games.** A separate `forge-games` agent (for Claude and Codex) checks that the game really plays, on the real device, and that real people want to keep playing.
+- **App screens.** A design standard with task checks for access and recovery.
+- **Video ideas.** Two scripts check 50 thumbnail candidates and the viewer payoff evidence.
+
 ---
 
 ## Try it in five minutes
@@ -126,7 +135,7 @@ Then you just... talk to it:
 >
 > "Is this even worth building?"
 
-You never have to say the word "Forge." It notices you're about to build something and quietly takes the wheel. Want a whole session with it? Run `claude --agent forge`.
+You never have to say the word "Forge." It notices you're about to build something and quietly takes the wheel. Want a whole session with it? Run `claude --agent forge`, or `claude --agent forge-games` for a game.
 
 Already using Forge? Run `/forge-update`. Projects you started on 1.x still open, and the old tools are in [`legacy/`](legacy/README.md).
 
@@ -152,7 +161,7 @@ Not your first rodeo? Here's what's actually happening, minus the hand-holding.
 
 **Forge wraps your build, it doesn't replace it.** You keep your setup. Forge covers the thinking before and the testing and selling after; the build itself hands off to GSD or your existing Claude Code flow and respects your `.planning/` state. Nothing to abandon. Slogan version: *Forge is Step 0. GSD is the build.*
 
-**It's an agent, not a state machine.** Older versions ran on numbered gates and a state file that scripts had to approve. Now the whole thing is one readable file, [`agents/forge.md`](agents/forge.md), with four short guides next to it. It keeps plain notes in `FORGE.md` so you can stop and pick up later.
+**It's an agent, not a state machine.** Older versions ran on numbered gates and a state file that scripts had to approve. Now the whole thing is one readable file, [`agents/forge.md`](agents/forge.md), with short guides next to it. It keeps plain notes in `FORGE.md` so you can stop and pick up later.
 
 **The "fake focus group" is grounded, not vibes.** This is the part skeptics rightly poke at, so here's the actual mechanism:
 

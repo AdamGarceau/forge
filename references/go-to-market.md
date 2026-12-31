@@ -22,7 +22,7 @@ Keep it to what this person can do with the time and money they have.
 6. **What to make.** The page, a short demo of it working, and the first few posts. Drafts until the person says go.
 7. **Four weeks.** What happens each week, and what has to be true before moving on.
 
-Check anything that could block selling: app store rules, data or services with non-commercial terms, other people's logos and characters, and claims you can't back up.
+Check anything that could block selling: app store rules, data or services with non-commercial terms, other people's logos and characters, and claims you can't back up. For a downloadable file such as a PDF or template, also read the affiliate program's rules for that exact medium before putting any link in it, check image rights and AI-image disclosure, and make sure the listing says only what the file does. `digital-product.md` has the full list.
 
 ## Decide the numbers first
 

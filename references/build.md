@@ -30,10 +30,17 @@ Have a separate agent read the spec cold and answer: What's missing? What did no
 - Try it empty, full, offline, on a small phone, with large text, and with a screen reader.
 - Check the content. Real names, real prices, real rules.
 - Run it where it'll really live. A simulator isn't a phone.
-- `scripts/synth_usability.py` finds confusing screens cheaply. Use it before a human tries it, never instead.
+- Scripts are in the Forge folder (`~/.claude/skills/forge/scripts/`, or `scripts/` in the repo). `synth_usability.py` finds confusing screens cheaply. Use it before a human tries it, never instead.
 
 ## Give it to a human
 
 The person, or a real user, does the actual job with it on their own device. Write down what broke, what annoyed them and what was missing. Fix that list and have them try again. It's ready when they can do every core job without help.
 
-For a paid Mac app, also check signing, notarization, a clean install on another Mac, a test purchase and an update. `scripts/mac_ship_check.sh` covers the signing part.
+For a paid Mac app, also check signing, notarization, a clean install on another Mac, a test purchase and an update. `mac_ship_check.sh` covers the signing part.
+
+## Special cases
+
+- **Screens in an app or dashboard:** `app-design.md` for the design standard and the task checks.
+- **A PDF, template or other file you sell:** `digital-product.md` instead of code tests.
+- **A game:** `games.md` and `game-feel.md`, or hand it to the `forge-games` agent.
+- **A small private build to learn from, before the buyer test:** `build-experiments.md`. It never counts as proof of demand.
