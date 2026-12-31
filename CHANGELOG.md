@@ -2,6 +2,39 @@
 
 All notable changes to Forge. Format follows [Keep a Changelog](https://keepachangelog.com); versioning is [SemVer](https://semver.org). Run `/forge-update` to pull the latest.
 
+## [2.0.0] — 2026-12-31
+
+Forge is an agent now. It used to be a state machine: numbered stages, gates, and a state file that scripts had to approve. That was a lot of machinery between a person and an answer. You now talk to one agent that decides what your idea needs next.
+
+### Added
+- **The Forge agent** (`agents/forge.md`). It works inside a normal chat, as a helper that runs alone, or as a whole session with `claude --agent forge`. It keeps plain notes in `FORGE.md`.
+- **The 48-hour buyer test** (`references/buyer-test.md`, `scripts/buyer_test_score.py`). One offer, one price, three paying strangers. Based on Noah Kagan's Million Dollar Weekend test. The scorer counts orders from a local file. It never contacts anyone, takes money or approves a build.
+- **Muse and Facebook groups in research** (`references/real-language.md`). Ready-to-paste questions that ask Muse which groups your buyers use and what they say, in their own words, about the problem and the fixes they've tried. Includes rules for checking quotes and respecting private groups. The same research feeds the go-to-market step.
+- **Go to market** (`references/go-to-market.md`). A four-week launch plan, or a diagnosis for something that isn't selling, with a 28-day read of real sales.
+- **Build guide** (`references/build.md`). A short spec, a cold second read, small slices, and a real person at the end.
+- **Choosing a product** (`references/choose-product.md`). A checklist for picking one finished thing to sell: finished, rights clear, owner's yes, already for sale, earlier decisions, buyer evidence, reach.
+- **Digital products** (`references/digital-product.md`). A check path for PDFs, templates, ebooks and courses: every page, link targets after redirects, the affiliate program's rules for that exact medium, marketplace rules, image rights and AI-image disclosure, screen-reader order, headings and picture descriptions, and listing claims matched to the file.
+- **When research can't be finished.** If Muse, signed-in groups or ten named buyers aren't available, Forge writes a ready-to-paste prompt pack, marks the research `INCOMPLETE`, caps the verdict at "test it with buyers", and never fills the gap with synthetic scores or invented quotes.
+- **Private build experiments** (`references/build-experiments.md`). A capped, private build (180 build minutes, 120 testing, 30 of the person's time, 60 upkeep, no new spending) for a 9 out of 10 idea with proven category spending. It never counts as proof of demand, and every market, security and launch step still applies. The strict 1.x checker is `legacy/scripts/forge_trial.py` with `test_bounded.py`, hooked into the old driver.
+- **Forge Games** (`agents/forge-games.md`, `agents/forge-games.toml` for Codex, `references/games.md`, `references/game-feel.md`). Checks the core loop, the real toolchain and device, a playable prototype with real input, a vertical slice, and real human playtests. Tells a game from an animation posing as one. Never claims fun from automated tests.
+- **50-thumbnail check** (`scripts/forge_fifty.py`). At least 50 distinct, reviewed candidates before three finalists: files, hashes, review fields, near-duplicates. Works on a plain folder.
+- **Viewer payoff check** (`scripts/forge_payoff.py`). Source video, a separate control, real viewer comments, three distinct promises with proofs. Fails if the evidence changed after review. Works on a plain folder.
+- **App design standard** (`references/app-design.md`). Discovery first, one main task per screen, platform-native hierarchy, access, and evidence-based task checks.
+- **Tests** for the two new scripts (`scripts/test_forge_fifty.py`, `scripts/test_forge_payoff.py`), and `legacy/scripts/test_bounded.py`.
+- `install.sh` also links the `forge-games` agent, and the Codex version if `~/.codex` exists.
+
+### Changed
+- Competitors charging money count as evidence of demand. They no longer count against an idea on their own.
+- "Build for market" is now "test it with buyers". A simulated audience can't approve an idea by itself.
+- The agent now reads the project's own notes and its owner's notes before step 1, uses one cheap reviewer for second opinions instead of a team, and checks every page of a file before calling it done.
+- Script paths in the guides no longer assume you're standing in the Forge folder.
+
+### Moved
+- The state machine (`forge_state.py`, the driver, gate checks, the watchdog and their tests), the old `SKILL.md` and `FAMILY-RULES.md` are in `legacy/`. Projects started on 1.x can still finish there.
+
+### Upgrading
+- Run `/forge-update`, then `./install.sh` once so the agents get linked (`forge` and `forge-games`). From 1.12: a run no longer needs `FORGE-STATE.md`, and nothing blocks a stage for you. The checks are guidance plus standalone scripts you run on a plain folder. The bounded private build, once a driver stage, is a guide with caps (the old checker is in `legacy/`). Games, the 50-thumbnail check and the viewer payoff check now work without a state file. If you call `scripts/forge_state.py` directly, it's now `legacy/scripts/forge_state.py`.
+
 ## [1.12.0] — 2026-12-15
 
 From the 2026-12-15 review of Forge and Forge GTM: no recorded sale from any run in the 60 days before it, gtm runs only logged and nagged, no checks for selling a Mac app, and a driver that could spend about $250 on one run.

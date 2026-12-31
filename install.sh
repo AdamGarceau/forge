@@ -16,6 +16,30 @@ fi
 ln -sfn "$REPO_DIR" "$SKILL_DIR"
 echo "✅ Forge installed: $SKILL_DIR → $REPO_DIR"
 
+# Link the Forge agents, so they can run on their own or as a whole session (`claude --agent forge`).
+mkdir -p "$HOME/.claude/agents"
+for NAME in forge forge-games; do
+  AGENT_FILE="$HOME/.claude/agents/$NAME.md"
+  if [[ -e "$AGENT_FILE" && ! -L "$AGENT_FILE" ]]; then
+    echo "⚠️  $AGENT_FILE exists and is not a symlink; skipping the $NAME agent (back it up to enable)."
+  else
+    ln -sfn "$REPO_DIR/agents/$NAME.md" "$AGENT_FILE"
+    echo "✅ $NAME agent installed: start a whole session with it using  claude --agent $NAME"
+  fi
+done
+
+# The Forge Games agent also comes in a Codex version. Link it only if Codex is set up.
+if [[ -d "$HOME/.codex" ]]; then
+  CODEX_FILE="$HOME/.codex/agents/forge-games.toml"
+  mkdir -p "$HOME/.codex/agents"
+  if [[ -e "$CODEX_FILE" && ! -L "$CODEX_FILE" ]]; then
+    echo "⚠️  $CODEX_FILE exists and is not a symlink; skipping the Codex games agent (back it up to enable)."
+  else
+    ln -sfn "$REPO_DIR/agents/forge-games.toml" "$CODEX_FILE"
+    echo "✅ forge-games installed for Codex."
+  fi
+fi
+
 # Also link Reggie's /reggie summon skill (same repo, shares scripts/reggie.py).
 REGGIE_DIR="$HOME/.claude/skills/reggie"
 if [[ -e "$REGGIE_DIR" && ! -L "$REGGIE_DIR" ]]; then
@@ -79,7 +103,7 @@ else
 fi
 
 # ── Build engine: GSD (highly recommended) ────────────────────────────────────
-# Forge's Stage 2 (BUILD) is far better with GSD — it's the recommended build
+# Forge's build step is far better with GSD — it's the recommended build
 # engine, but NOT required: Forge falls back to a direct Claude Code build if
 # it's absent. GSD is a public npm package (@opengsd/get-shit-done-redux). We
 # detect it and OFFER to install it rather than pulling a second framework into
@@ -103,9 +127,9 @@ install_gsd() {
   if [[ $rc -eq 0 ]] && gsd_present; then
     echo "✅ GSD build engine installed."
   else
-    echo "⚠️  GSD install didn't complete. Forge is installed and its validation"
-    echo "    stages (0-1) + bundled synth tools work now. To enable the BUILD"
-    echo "    stage later, run:  $GSD_INSTALL_CMD"
+    echo "⚠️  GSD install didn't complete. Forge is installed and its research,"
+    echo "    buyer test and bundled tools work now. To add GSD for the build"
+    echo "    later, run:  $GSD_INSTALL_CMD"
   fi
 }
 
